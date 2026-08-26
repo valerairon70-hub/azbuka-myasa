@@ -333,6 +333,35 @@
   }
 
   .menu-row[hidden]{ display:none; }
+
+  /* Origin */
+  .origin-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items:center;
+  }
+  @media (max-width: 860px){ .origin-grid{ grid-template-columns: 1fr; } }
+  .origin-copy p{ color: var(--sage); margin-top: 16px; max-width: 52ch; }
+  .cut-diagram{ background: var(--surface); border: 1px solid rgba(201,162,75,0.18); border-radius: 4px; padding: 28px 20px 20px; }
+  .cut-diagram svg{ width:100%; height:auto; }
+  .cut-num{ font-family:'Bodoni Moda', serif; font-weight:500; fill: var(--brass); }
+  .legend{ list-style:none; margin: 18px 0 0; padding:0; display:grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+  .legend li{ display:flex; gap:10px; align-items:baseline; font-size: 0.82rem; color: var(--sage); }
+  .legend .num{
+    font-family:'Archivo Expanded', sans-serif; font-weight:700; color: var(--ground);
+    background: var(--brass); width: 18px; height:18px; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center; font-size: 0.66rem; flex-shrink:0;
+  }
+  .legend b{ color: var(--cream); font-weight:500; }
+
+  /* Growth */
+  .growth-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 760px){ .growth-grid{ grid-template-columns: 1fr; } }
+  .growth-card{ padding: 24px; border: 1px solid rgba(201,162,75,0.18); border-radius: 4px; background: var(--surface); }
+  .growth-card svg{ width:26px; height:26px; color: var(--brass); margin-bottom: 14px; }
+  .growth-card h3{ font-size: 1.15rem; font-style: italic; color: var(--cream); }
+  .growth-card p{ color: var(--sage); font-size: 0.86rem; margin-top: 10px; }
 </style>
 
 <header class="site">
@@ -579,6 +608,78 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <section class="section" id="origin">
+    <div class="wrap origin-grid">
+      <div class="origin-copy">
+        <p class="eyebrow">Происхождение</p>
+        <h2>Мы показываем то, что обычно прячут</h2>
+        <p>У каждой позиции в меню — своя ферма и свой отруб, а не безликая «говядина категории Б». Мы разделываем тушу по классической схеме и продаём именно тот кусок, который нужен под конкретное блюдо — без наценки за то, что вы не выбирали.</p>
+        <p>Животные — с ферм-партнёров в Тверской области без антибиотиков и стимуляторов роста. Срок хранения и дату разделки указываем на каждой упаковке.</p>
+      </div>
+      <div class="cut-diagram">
+        <svg viewBox="0 0 520 210" role="img" aria-label="Схема разруба туши по отрубам">
+          <circle cx="40" cy="95" r="24" fill="none" stroke="var(--brass)" stroke-width="1.5"/>
+          <line x1="16" y1="80" x2="8" y2="62" stroke="var(--brass)" stroke-width="1.5"/>
+          <rect x="60" y="60" width="420" height="70" rx="35" fill="none" stroke="var(--brass)" stroke-width="1.5"/>
+          <g stroke="var(--brass)" stroke-opacity="0.45" stroke-width="1">
+            <line x1="130" y1="60" x2="130" y2="130"/>
+            <line x1="210" y1="60" x2="210" y2="130"/>
+            <line x1="290" y1="60" x2="290" y2="130"/>
+            <line x1="360" y1="60" x2="360" y2="130"/>
+            <line x1="410" y1="60" x2="410" y2="130"/>
+          </g>
+          <g stroke="var(--brass)" stroke-width="8" stroke-linecap="round">
+            <line x1="100" y1="128" x2="100" y2="172"/>
+            <line x1="190" y1="128" x2="190" y2="172"/>
+            <line x1="340" y1="128" x2="340" y2="172"/>
+            <line x1="430" y1="128" x2="430" y2="172"/>
+          </g>
+          <text class="cut-num" x="95" y="102" font-size="20" text-anchor="middle">1</text>
+          <text class="cut-num" x="170" y="102" font-size="20" text-anchor="middle">2</text>
+          <text class="cut-num" x="250" y="102" font-size="20" text-anchor="middle">3</text>
+          <text class="cut-num" x="325" y="102" font-size="20" text-anchor="middle">4</text>
+          <text class="cut-num" x="385" y="102" font-size="20" text-anchor="middle">5</text>
+          <text class="cut-num" x="450" y="102" font-size="20" text-anchor="middle">6</text>
+        </svg>
+        <ul class="legend">
+          <li><span class="num">1</span><span><b>Шея</b> — тушение, фарш</span></li>
+          <li><span class="num">2</span><span><b>Лопатка</b> — жарка, рагу</span></li>
+          <li><span class="num">3</span><span><b>Спинка / рибай</b> — стейки</span></li>
+          <li><span class="num">4</span><span><b>Вырезка</b> — премиум-жарка</span></li>
+          <li><span class="num">5</span><span><b>Окорок</b> — запекание</span></li>
+          <li><span class="num">6</span><span><b>Голяшка</b> — тушение</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="growth">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Не только мясо</p>
+        <h2>Растём за пределы прилавка</h2>
+        <p>«Азбука мяса» — это ещё и полка местных продуктов: то, что раньше приходилось искать по разным лавкам, теперь можно заказать одним сообщением.</p>
+      </div>
+      <div class="growth-grid">
+        <div class="growth-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6"/></svg>
+          <h3>Локальные продукты</h3>
+          <p>Мёд, сыры и молочка от проверенных хозяйств региона — без посредников и накруток.</p>
+        </div>
+        <div class="growth-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          <h3>Домашние заготовки</h3>
+          <p>Соленья, маринады и заготовки по рецептам, проверенным не первым поколением.</p>
+        </div>
+        <div class="growth-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v4H4zM4 12h16M4 20h10"/></svg>
+          <h3>Всё для стола</h3>
+          <p>Специи, соусы и уголь для мангала — чтобы за заказом не нужно было заезжать ещё в три места.</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
