@@ -212,6 +212,127 @@
     max-width: 220px;
   }
   .trust-item svg{ flex-shrink:0; width:18px; height:18px; margin-top:2px; color: var(--brass); }
+
+  .seal-wrap{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding: 20px;
+  }
+  .seal{ width: min(320px, 80%); }
+  .seal-ring-text{
+    font-family: 'Archivo Expanded', sans-serif;
+    font-size: 8.4px;
+    letter-spacing: 0.22em;
+    fill: var(--brass);
+  }
+  @media (max-width: 860px){
+    .seal-wrap{ padding-top: 8px; }
+    .seal{ width: 200px; }
+  }
+
+  /* Menu / catalog */
+  .section{ padding: clamp(56px, 9vw, 96px) 0; }
+  .section-head{ max-width: 640px; margin-bottom: 40px; }
+  .section-head h2{ font-size: clamp(1.9rem, 3.4vw, 2.6rem); margin-top: 10px; }
+  .section-head p{ color: var(--sage); margin-top: 14px; font-size: 0.98rem; }
+
+  .filters{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(201,162,75,0.18);
+    padding-bottom: 28px;
+  }
+  .filter-btn{
+    font-family: 'Archivo Expanded', sans-serif;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--sage);
+    background: transparent;
+    border: 1px solid rgba(201,162,75,0.3);
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .filter-btn:hover{ color: var(--cream); border-color: var(--brass); }
+  .filter-btn.active{ background: var(--brass); color: var(--ground); border-color: var(--brass); }
+
+  .menu-group{ margin-bottom: 40px; }
+  .menu-group-title{
+    font-family: 'Archivo Expanded', sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--brass);
+    margin-bottom: 4px;
+  }
+  .menu-row{
+    display:flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px dashed rgba(169,182,166,0.25);
+  }
+  .menu-row:last-child{ border-bottom: none; }
+  .menu-row-main{ flex: 1; min-width: 0; }
+  .menu-row-name{
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.12rem;
+    font-style: italic;
+    color: var(--cream);
+  }
+  .menu-row-meta{
+    font-size: 0.78rem;
+    color: var(--sage);
+    margin-top: 4px;
+  }
+  .menu-row-meta .origin{
+    color: var(--brass);
+    font-family: 'Archivo Expanded', sans-serif;
+    letter-spacing: 0.04em;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+  }
+  .menu-row-leader{
+    flex: 1;
+    border-bottom: 1px dotted rgba(201,162,75,0.35);
+    height: 0;
+    margin: 0 4px;
+    min-width: 24px;
+    align-self: center;
+  }
+  .menu-row-price{
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--brass);
+  }
+  .menu-row-order{
+    font-family: 'Archivo Expanded', sans-serif;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--oxblood-bright);
+    border: 1px solid var(--oxblood);
+    padding: 6px 12px;
+    border-radius: 2px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .menu-row-order:hover{ background: var(--oxblood); color: var(--cream); }
+
+  @media (max-width: 640px){
+    .menu-row{ flex-wrap: wrap; }
+    .menu-row-leader{ display:none; }
+    .menu-row-order{ order: 3; margin-top: 6px; }
+  }
+
+  .menu-row[hidden]{ display:none; }
 </style>
 
 <header class="site">
@@ -256,7 +377,208 @@
           </div>
         </div>
       </div>
-      <div id="hero-illustration"></div>
+      <div class="seal-wrap">
+        <svg class="seal" viewBox="0 0 320 320" role="img" aria-label="Печать: частная мясная лавка, своя ферма, с 2020 года">
+          <circle cx="160" cy="160" r="148" fill="none" stroke="var(--brass)" stroke-width="1.5"/>
+          <circle cx="160" cy="160" r="126" fill="none" stroke="var(--brass)" stroke-opacity="0.4" stroke-width="1"/>
+          <path id="topArc" d="M 34 172 A 126 126 0 0 1 286 172" fill="none"/>
+          <text class="seal-ring-text"><textPath href="#topArc" startOffset="50%" text-anchor="middle">ЧАСТНАЯ МЯСНАЯ ЛАВКА</textPath></text>
+          <path id="botArc" d="M 286 172 A 126 126 0 0 1 34 172" fill="none"/>
+          <text class="seal-ring-text"><textPath href="#botArc" startOffset="50%" text-anchor="middle">СВОЯ ФЕРМА · С 2020 ГОДА</textPath></text>
+          <text x="160" y="150" text-anchor="middle" font-family="'Bodoni Moda', serif" font-style="italic" font-size="46" fill="var(--cream)">А·М</text>
+          <line x1="120" y1="172" x2="200" y2="172" stroke="var(--brass)" stroke-opacity="0.5" stroke-width="1"/>
+          <text x="160" y="196" text-anchor="middle" font-family="'Archivo Expanded', sans-serif" font-size="9.5" letter-spacing="2" fill="var(--sage)">ФЕРМА · РАЗДЕЛКА · ДОСТАВКА</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Витрина</p>
+        <h2>Меню мясной лавки</h2>
+        <p>Показываем происхождение каждой позиции — какая ферма, что за отруб и для чего он лучше всего подходит.</p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="все">Всё</button>
+        <button class="filter-btn" data-filter="жарка">Для жарки</button>
+        <button class="filter-btn" data-filter="тушение">Тушение и рагу</button>
+        <button class="filter-btn" data-filter="шашлык">Для шашлыка</button>
+        <button class="filter-btn" data-filter="фарш">Фарш и котлеты</button>
+        <button class="filter-btn" data-filter="праздник">Праздничный стол</button>
+        <button class="filter-btn" data-filter="сопутка">Не только мясо</button>
+      </div>
+
+      <div class="menu-group" data-group="жарка">
+        <p class="menu-group-title">Для жарки</p>
+        <div class="menu-row" data-cat="жарка">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Рибай на кости, мраморная говядина</div>
+            <div class="menu-row-meta"><span class="origin">Ферма «Луговая»</span> · выдержка 14 дней</div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">1 190 ₽/кг</div>
+          <a class="menu-row-order" data-item="Рибай на кости, мраморная говядина, ~1190 ₽/кг" href="#">Заказать</a>
+        </div>
+        <div class="menu-row" data-cat="жарка">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Стейк «Пиколья», отруб из лопатки</div>
+            <div class="menu-row-meta"><span class="origin">Ферма «Луговая»</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">890 ₽/кг</div>
+          <a class="menu-row-order" data-item="Стейк «Пиколья», ~890 ₽/кг" href="#">Заказать</a>
+        </div>
+        <div class="menu-row" data-cat="жарка">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Куриное филе фермерское</div>
+            <div class="menu-row-meta"><span class="origin">Птицеферма «Зорька»</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">420 ₽/кг</div>
+          <a class="menu-row-order" data-item="Куриное филе фермерское, ~420 ₽/кг" href="#">Заказать</a>
+        </div>
+      </div>
+
+      <div class="menu-group" data-group="тушение">
+        <p class="menu-group-title">Тушение и рагу</p>
+        <div class="menu-row" data-cat="тушение">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Говяжья голяшка, на осso buco</div>
+            <div class="menu-row-meta"><span class="origin">Ферма «Луговая»</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">650 ₽/кг</div>
+          <a class="menu-row-order" data-item="Говяжья голяшка, ~650 ₽/кг" href="#">Заказать</a>
+        </div>
+        <div class="menu-row" data-cat="тушение">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Бараньи рёбрышки</div>
+            <div class="menu-row-meta"><span class="origin">Ферма «Горный хутор»</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">990 ₽/кг</div>
+          <a class="menu-row-order" data-item="Бараньи рёбрышки, ~990 ₽/кг" href="#">Заказать</a>
+        </div>
+      </div>
+
+      <div class="menu-group" data-group="шашлык">
+        <p class="menu-group-title">Для шашлыка</p>
+        <div class="menu-row" data-cat="шашлык">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Свиная шея, маринованная по фирменному рецепту</div>
+            <div class="menu-row-meta"><span class="origin">Своя разделка</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">650 ₽/кг</div>
+          <a class="menu-row-order" data-item="Свиная шея для шашлыка, маринованная, ~650 ₽/кг" href="#">Заказать</a>
+        </div>
+        <div class="menu-row" data-cat="шашлык">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Крыло и бедро цыплёнка-бройлера</div>
+            <div class="menu-row-meta"><span class="origin">Птицеферма «Зорька»</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">480 ₽/кг</div>
+          <a class="menu-row-order" data-item="Крыло и бедро цыплёнка, ~480 ₽/кг" href="#">Заказать</a>
+        </div>
+      </div>
+
+      <div class="menu-group" data-group="фарш">
+        <p class="menu-group-title">Фарш и котлеты</p>
+        <div class="menu-row" data-cat="фарш">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Фарш домашний, говядина + свинина 80/20</div>
+            <div class="menu-row-meta"><span class="origin">Своя разделка</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">590 ₽/кг</div>
+          <a class="menu-row-order" data-item="Фарш домашний 80/20, ~590 ₽/кг" href="#">Заказать</a>
+        </div>
+        <div class="menu-row" data-cat="фарш">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Котлеты ручной лепки, бабушкин рецепт</div>
+            <div class="menu-row-meta"><span class="origin">Своё производство</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">620 ₽/кг</div>
+          <a class="menu-row-order" data-item="Котлеты ручной лепки, ~620 ₽/кг" href="#">Заказать</a>
+        </div>
+        <div class="menu-row" data-cat="фарш">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Пельмени домашние, ручная лепка</div>
+            <div class="menu-row-meta"><span class="origin">Своё производство</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">480 ₽/кг</div>
+          <a class="menu-row-order" data-item="Пельмени домашние, ~480 ₽/кг" href="#">Заказать</a>
+        </div>
+      </div>
+
+      <div class="menu-group" data-group="праздник">
+        <p class="menu-group-title">Праздничный стол</p>
+        <div class="menu-row" data-cat="праздник">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Набор для плова: баранина + курдюк</div>
+            <div class="menu-row-meta"><span class="origin">Ферма «Горный хутор»</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">850 ₽/кг</div>
+          <a class="menu-row-order" data-item="Набор для плова, баранина+курдюк, ~850 ₽/кг" href="#">Заказать</a>
+        </div>
+        <div class="menu-row" data-cat="праздник">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Буженина запечённая, готова к столу</div>
+            <div class="menu-row-meta"><span class="origin">Своё производство</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">1 450 ₽/кг</div>
+          <a class="menu-row-order" data-item="Буженина запечённая, ~1450 ₽/кг" href="#">Заказать</a>
+        </div>
+      </div>
+
+      <div class="menu-group" data-group="сопутка">
+        <p class="menu-group-title">Не только мясо</p>
+        <div class="menu-row" data-cat="сопутка">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Мёд алтайский, разнотравье, 0.5 л</div>
+            <div class="menu-row-meta"><span class="origin">Пасека «Медовый край»</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">650 ₽</div>
+          <a class="menu-row-order" data-item="Мёд алтайский разнотравье 0.5л, 650 ₽" href="#">Заказать</a>
+        </div>
+        <div class="menu-row" data-cat="сопутка">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Домашние соленья: капуста, огурцы, банка 0.8 л</div>
+            <div class="menu-row-meta"><span class="origin">Местные заготовки</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">280 ₽</div>
+          <a class="menu-row-order" data-item="Домашние соленья, банка 0.8 л, 280 ₽" href="#">Заказать</a>
+        </div>
+        <div class="menu-row" data-cat="сопутка">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Специи для мяса, набор шефа, 5 баночек</div>
+            <div class="menu-row-meta"><span class="origin">Своя купажировка</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">390 ₽</div>
+          <a class="menu-row-order" data-item="Набор специй для мяса, 5 баночек, 390 ₽" href="#">Заказать</a>
+        </div>
+        <div class="menu-row" data-cat="сопутка">
+          <div class="menu-row-main">
+            <div class="menu-row-name">Уголь берёзовый для мангала, 3 кг</div>
+            <div class="menu-row-meta"><span class="origin">Местный поставщик</span></div>
+          </div>
+          <div class="menu-row-leader"></div>
+          <div class="menu-row-price">350 ₽</div>
+          <a class="menu-row-order" data-item="Уголь берёзовый 3 кг, 350 ₽" href="#">Заказать</a>
+        </div>
+      </div>
+
     </div>
   </section>
 </main>
