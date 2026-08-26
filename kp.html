@@ -83,6 +83,38 @@
   .feature-list li{ font-size: 0.88rem; color: var(--cream); display:flex; gap:8px; align-items:baseline; }
   .feature-list li::before{ content:"—"; color: var(--brass); flex-shrink:0; }
   @media (max-width: 560px){ .feature-list{ grid-template-columns: 1fr; } }
+
+  .table-scroll{ overflow-x: auto; margin-top: 20px; }
+  table.packages{ width:100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+  table.packages th, table.packages td{ padding: 14px 16px; text-align:left; border-bottom: 1px solid rgba(201,162,75,0.18); vertical-align: top; }
+  table.packages th{ font-family:'Archivo Expanded', sans-serif; text-transform:uppercase; letter-spacing:0.06em; font-size:0.72rem; color: var(--brass); font-weight:700; }
+  table.packages td:first-child, table.packages th:first-child{ color: var(--cream); font-weight:500; }
+  table.packages .price{ font-variant-numeric: tabular-nums; color: var(--brass); white-space:nowrap; }
+  table.packages tr.recommended td{ background: rgba(201,162,75,0.06); }
+  .tag-rec{ display:inline-block; font-family:'Archivo Expanded', sans-serif; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.06em; color: var(--ground); background: var(--brass); padding: 2px 8px; border-radius: 999px; margin-left: 8px; }
+  .note{ font-size: 0.8rem; color: var(--sage); margin-top: 14px; }
+
+  .timeline{ list-style:none; margin: 20px 0 0; padding:0; counter-reset: step; }
+  .timeline li{ counter-increment: step; display:flex; gap:16px; padding: 16px 0; border-bottom: 1px dashed rgba(169,182,166,0.2); }
+  .timeline li:last-child{ border-bottom:none; }
+  .timeline li::before{
+    content: counter(step);
+    font-family:'Bodoni Moda', serif; font-style:italic; font-size:1.2rem; color: var(--brass);
+    width: 32px; height:32px; border:1px solid var(--brass-dim); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .timeline .step-title{ font-weight:600; color: var(--cream); }
+  .timeline .step-time{ font-size:0.78rem; color: var(--brass); margin-top:2px; }
+  .timeline .step-desc{ font-size:0.86rem; color: var(--sage); margin-top:4px; }
+
+  .cta-box{ background: var(--surface); border: 1px solid rgba(201,162,75,0.25); border-radius: 4px; padding: 28px; text-align:center; }
+  .cta-box h2{ font-size: 1.4rem; }
+  .cta-box p{ color: var(--sage); margin-top: 10px; }
+  .cta-box a{
+    display:inline-flex; margin-top:18px; font-family:'Archivo Expanded', sans-serif; font-weight:700;
+    text-transform:uppercase; letter-spacing:0.06em; font-size:0.8rem; color: var(--cream);
+    background: var(--oxblood); padding: 12px 24px; border-radius:2px; text-decoration:none;
+  }
 </style>
 
 <div class="wrap">
@@ -119,6 +151,88 @@
         <li>Заказ одной кнопкой в WhatsApp</li>
         <li>Адаптация под телефон и десктоп</li>
       </ul>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Пакеты</p>
+    <h2>Три уровня — растём вместе с лавкой</h2>
+    <p>Показал ориентировочные вилки, чтобы было от чего оттолкнуться в разговоре — финальная цифра зависит от объёма каталога, интеграций и того, что уже есть под рукой (фото, тексты, доступы).</p>
+    <div class="table-scroll">
+      <table class="packages">
+        <thead>
+          <tr>
+            <th>Пакет</th>
+            <th>Что входит</th>
+            <th>Срок</th>
+            <th>Стоимость</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Лавка-визитка</td>
+            <td>Витрина как в демо: меню-каталог, фильтры, заказ в WhatsApp/Telegram, адаптация под телефон</td>
+            <td>5–7 дней</td>
+            <td class="price">25 000–35 000 ₽</td>
+          </tr>
+          <tr class="recommended">
+            <td>Витрина+<span class="tag-rec">Рекомендую</span></td>
+            <td>Всё из «Визитки» + админка для самостоятельного обновления цен и позиций, Telegram-бот приёма заказов, базовая SEO-настройка</td>
+            <td>10–14 дней</td>
+            <td class="price">60 000–90 000 ₽</td>
+          </tr>
+          <tr>
+            <td>Полный магазин</td>
+            <td>Корзина, онлайн-оплата, личный кабинет, учёт остатков, уведомления о заказах</td>
+            <td>3–6 недель</td>
+            <td class="price">150 000–250 000 ₽</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Домен и хостинг — отдельно, ориентировочно 3 000–5 000 ₽/год. Цифры примерные — подставлю точные ставки после брифа.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">План работ</p>
+    <h2>Как это будет происходить</h2>
+    <ol class="timeline">
+      <li>
+        <div>
+          <div class="step-title">Бриф и утверждение структуры</div>
+          <div class="step-time">1–2 дня</div>
+          <div class="step-desc">Уточняем ассортимент, зоны доставки, реальные фото и контакты — фиксируем финальную структуру сайта.</div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-title">Дизайн и вёрстка</div>
+          <div class="step-time">3–5 дней</div>
+          <div class="step-desc">Дорабатываю макет под утверждённую структуру, адаптирую под телефоны и планшеты.</div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-title">Наполнение и интеграции</div>
+          <div class="step-time">1–2 дня</div>
+          <div class="step-desc">Загружаю каталог, подключаю WhatsApp/Telegram для приёма заказов, настраиваю карту доставки.</div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-title">Тест и запуск</div>
+          <div class="step-time">1 день</div>
+          <div class="step-desc">Проверяем на реальных устройствах, публикуем на домене лавки.</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="cta-box">
+      <h2>Готовы начать?</h2>
+      <p>Подтвердите пакет — согласуем бриф и приступаю к работе на этой неделе.</p>
+      <a href="https://wa.me/79000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5" target="_blank" rel="noopener">Обсудить в WhatsApp</a>
     </div>
   </section>
 </div>
