@@ -55,6 +55,34 @@
   section h2{ font-size: 1.5rem; margin-bottom: 14px; }
   section > p{ color: var(--sage); max-width: 65ch; }
   section > p + p{ margin-top: 12px; }
+
+  .callout{
+    background: var(--surface);
+    border: 1px solid rgba(201,162,75,0.25);
+    border-radius: 4px;
+    padding: 24px;
+    margin-top: 16px;
+  }
+  .callout a.demo-link{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    font-family: 'Archivo Expanded', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.8rem;
+    color: var(--ground);
+    background: var(--brass);
+    padding: 10px 18px;
+    border-radius: 2px;
+    text-decoration: none;
+    margin-top: 14px;
+  }
+  .feature-list{ list-style:none; margin: 16px 0 0; padding:0; display:grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+  .feature-list li{ font-size: 0.88rem; color: var(--cream); display:flex; gap:8px; align-items:baseline; }
+  .feature-list li::before{ content:"—"; color: var(--brass); flex-shrink:0; }
+  @media (max-width: 560px){ .feature-list{ grid-template-columns: 1fr; } }
 </style>
 
 <div class="wrap">
@@ -67,4 +95,30 @@
       <span>Дата: <b>26 августа 2026</b></span>
     </div>
   </header>
+
+  <section>
+    <p class="eyebrow">Ситуация</p>
+    <h2>Сейчас заказы держатся на телефоне и сарафане</h2>
+    <p>Это работает, пока лавка небольшая — но каждый пропущенный звонок это упущенный заказ, а новый клиент, который ищет мясную лавку в интернете, просто не находит вас и уходит к тому, у кого есть сайт. Проверили рынок: у большинства локальных мясных магазинов сайта либо нет вовсе, либо стоит безликий шаблон с конструктора — выделиться легко.</p>
+    <p>Плюс сопутствующие товары (мёд, заготовки, специи, уголь) сейчас никак не продвигаются — а это средний чек выше без затрат на закупку основного товара.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Решение</p>
+    <h2>Сайт-витрина с заказом в один клик</h2>
+    <p>Не интернет-магазин с корзиной и оплатой — а быстрая, красивая витрина, которая продаёт «Азбуку мяса» на первый взгляд и передаёт заказ прямо в WhatsApp или Telegram, туда, где вы уже привыкли их обрабатывать. Никакой лишней сложности на старте, но структура сразу закладывается так, что позже её можно нарастить до полноценного магазина с корзиной и оплатой онлайн — без переделки с нуля.</p>
+    <div class="callout">
+      <p class="eyebrow">Демо-макет</p>
+      <p style="color:var(--cream); margin-top:8px;">Собрал рабочий прототип на реальных примерах позиций — посмотрите, как это будет выглядеть у ваших клиентов на телефоне и компьютере.</p>
+      <a class="demo-link" href="https://claude.ai/code/artifact/4f1e1846-d112-4d22-8f2b-437007ab8666" target="_blank" rel="noopener">Открыть демо-лендинг →</a>
+      <ul class="feature-list">
+        <li>Витрина-меню с фильтром по способу готовки</li>
+        <li>Карточка каждой позиции: ферма, отруб, цена</li>
+        <li>Блок происхождения со схемой разруба</li>
+        <li>Раздел «не только мясо» — сопутствующие товары</li>
+        <li>Заказ одной кнопкой в WhatsApp</li>
+        <li>Адаптация под телефон и десктоп</li>
+      </ul>
+    </div>
+  </section>
 </div>
