@@ -1,0 +1,70 @@
+<title>Предложение для «Азбука мяса»</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,600&family=Archivo:wght@400;500;600;700&family=Archivo+Expanded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /*
+    КП переиспользует токены и шрифты лендинга «Азбука мяса» для узнаваемости,
+    но трактовка документная: одна колонка, сдержанный верх без большого hero,
+    таблица пакетов и нумерованный план — это реальная последовательность шагов.
+  */
+  :root{
+    --ground: #0f1d16;
+    --surface: #17271e;
+    --brass: #c9a24b;
+    --brass-dim: rgba(201,162,75,0.35);
+    --oxblood: #8a2a20;
+    --coral: #e0604a;
+    --cream: #f1e9d8;
+    --sage: #a9b6a8;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    margin:0;
+    background: var(--ground);
+    color: var(--cream);
+    font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3{
+    font-family: 'Bodoni Moda', 'Times New Roman', serif;
+    font-weight: 500;
+    margin: 0;
+    text-wrap: balance;
+  }
+  a{ color: var(--brass); }
+  .wrap{ max-width: 760px; margin: 0 auto; padding: clamp(28px, 6vw, 64px) clamp(20px, 4vw, 32px) 80px; }
+
+  .eyebrow{
+    font-family: 'Archivo Expanded', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.7rem;
+    color: var(--brass);
+  }
+
+  header.doc{ border-bottom: 1px solid rgba(201,162,75,0.25); padding-bottom: 28px; margin-bottom: 40px; }
+  header.doc h1{ font-size: clamp(1.9rem, 4vw, 2.5rem); margin-top: 10px; }
+  .doc-meta{ display:flex; justify-content:space-between; gap: 16px; flex-wrap: wrap; margin-top: 20px; font-size: 0.85rem; color: var(--sage); }
+  .doc-meta b{ color: var(--cream); font-weight: 500; }
+
+  section{ margin-bottom: 48px; }
+  section h2{ font-size: 1.5rem; margin-bottom: 14px; }
+  section > p{ color: var(--sage); max-width: 65ch; }
+  section > p + p{ margin-top: 12px; }
+</style>
+
+<div class="wrap">
+  <header class="doc">
+    <p class="eyebrow">Коммерческое предложение</p>
+    <h1>Сайт-витрина с приёмом заказов для «Азбука мяса»</h1>
+    <div class="doc-meta">
+      <span>Кому: <b>«Азбука мяса»</b></span>
+      <span>От: <b>Валерий</b> · [контакт для связи]</span>
+      <span>Дата: <b>26 августа 2026</b></span>
+    </div>
+  </header>
+</div>
