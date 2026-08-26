@@ -150,17 +150,28 @@
   .nav-toggle{ display:none; }
 
   @media (max-width: 800px){
-    .nav-links{ display:none; }
+    .nav-links{
+      display:none;
+      position:absolute;
+      top: 100%; left:0; right:0;
+      flex-direction: column;
+      gap: 0;
+      background: var(--surface);
+      border-bottom: 1px solid rgba(201,162,75,0.18);
+      padding: 8px clamp(20px, 4vw, 48px) 16px;
+    }
+    .nav-links li{ padding: 10px 0; border-bottom: 1px dashed rgba(169,182,166,0.15); }
     .nav-toggle{
       display:inline-flex;
       background:none;
       border: 1px solid var(--brass-dim);
       color: var(--brass);
       padding: 8px 12px;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-family: 'Archivo Expanded', sans-serif;
       text-transform: uppercase;
       letter-spacing: 0.08em;
+      cursor: pointer;
     }
   }
 
@@ -362,6 +373,40 @@
   .growth-card svg{ width:26px; height:26px; color: var(--brass); margin-bottom: 14px; }
   .growth-card h3{ font-size: 1.15rem; font-style: italic; color: var(--cream); }
   .growth-card p{ color: var(--sage); font-size: 0.86rem; margin-top: 10px; }
+
+  /* Delivery */
+  .delivery-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid rgba(201,162,75,0.18); }
+  @media (max-width: 760px){ .delivery-grid{ grid-template-columns: 1fr; } }
+  .delivery-col{ padding: 28px; border-left: 1px solid rgba(201,162,75,0.18); }
+  .delivery-col:first-child{ border-left: none; }
+  @media (max-width: 760px){ .delivery-col{ border-left:none; border-top: 1px solid rgba(201,162,75,0.18); } .delivery-col:first-child{ border-top:none; } }
+  .delivery-col .eyebrow{ margin-bottom: 14px; }
+  .delivery-row{ display:flex; justify-content:space-between; gap: 12px; padding: 8px 0; font-size: 0.88rem; border-bottom: 1px dashed rgba(169,182,166,0.2); }
+  .delivery-row:last-child{ border-bottom:none; }
+  .delivery-row span:first-child{ color: var(--sage); }
+  .delivery-row span:last-child{ color: var(--cream); font-variant-numeric: tabular-nums; text-align:right; }
+
+  /* Reviews */
+  .reviews-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 860px){ .reviews-grid{ grid-template-columns: 1fr; } }
+  .review-card{ background: var(--surface); border: 1px solid rgba(201,162,75,0.18); border-radius: 4px; padding: 24px; display:flex; flex-direction:column; gap:16px; }
+  .review-quote{ font-family:'Bodoni Moda', serif; font-style: italic; color: var(--cream); font-size: 1.02rem; line-height:1.5; }
+  .review-who{ display:flex; align-items:center; gap:12px; }
+  .review-avatar{
+    width: 36px; height:36px; border-radius:50%; border: 1px solid var(--brass);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Archivo Expanded', sans-serif; font-size:0.72rem; color: var(--brass);
+  }
+  .review-name{ font-size: 0.82rem; color: var(--sage); }
+  .review-name b{ color: var(--cream); font-weight:500; display:block; font-size:0.86rem; }
+
+  /* Footer / contacts */
+  footer.site{ border-top: 1px solid rgba(201,162,75,0.18); padding: 48px 0 28px; }
+  .footer-grid{ display:flex; justify-content:space-between; gap: 32px; flex-wrap:wrap; }
+  .footer-col h4{ font-family:'Archivo Expanded', sans-serif; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color: var(--brass); margin: 0 0 12px; }
+  .footer-col p, .footer-col a{ color: var(--sage); font-size: 0.86rem; text-decoration:none; line-height: 1.8; display:block; }
+  .footer-col a:hover{ color: var(--cream); }
+  .footer-bottom{ margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(201,162,75,0.1); font-size: 0.74rem; color: rgba(169,182,166,0.6); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
 </style>
 
 <header class="site">
@@ -376,6 +421,7 @@
     </ul>
     <div class="nav-cta">
       <a class="btn btn-primary" href="https://wa.me/79000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7">Написать в WhatsApp</a>
+      <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">Меню</button>
     </div>
   </nav>
 </header>
@@ -682,4 +728,122 @@
       </div>
     </div>
   </section>
+
+  <section class="section" id="delivery">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Доставка</p>
+        <h2>Из лавки — к вашему столу</h2>
+      </div>
+      <div class="delivery-grid">
+        <div class="delivery-col">
+          <p class="eyebrow">Зоны и сроки</p>
+          <div class="delivery-row"><span>Центр города</span><span>60–90 мин</span></div>
+          <div class="delivery-row"><span>Спальные районы</span><span>90–120 мин</span></div>
+          <div class="delivery-row"><span>Область</span><span>по договорённости</span></div>
+        </div>
+        <div class="delivery-col">
+          <p class="eyebrow">Оплата</p>
+          <div class="delivery-row"><span>Курьеру</span><span>наличные / карта</span></div>
+          <div class="delivery-row"><span>Онлайн</span><span>перевод по QR</span></div>
+          <div class="delivery-row"><span>Мин. заказ</span><span>от 1 000 ₽</span></div>
+        </div>
+        <div class="delivery-col">
+          <p class="eyebrow">Лавка на месте</p>
+          <div class="delivery-row"><span>Будни</span><span>9:00–20:00</span></div>
+          <div class="delivery-row"><span>Выходные</span><span>10:00–18:00</span></div>
+          <div class="delivery-row"><span>Самовывоз</span><span>без наценки</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Отзывы</p>
+        <h2>Что говорят те, кто уже заказывал</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <p class="review-quote">«Рибай оказался таким же, как в хорошем стейк-хаусе — только вдвое дешевле и без похода в город».</p>
+          <div class="review-who"><div class="review-avatar">ЕМ</div><div class="review-name"><b>Елена М.</b>заказывает раз в неделю</div></div>
+        </div>
+        <div class="review-card">
+          <p class="review-quote">«Впервые вижу, чтобы на упаковке честно писали ферму и дату разделки. Доверия сразу больше».</p>
+          <div class="review-who"><div class="review-avatar">ИК</div><div class="review-name"><b>Игорь К.</b>клиент с 2023 года</div></div>
+        </div>
+        <div class="review-card">
+          <p class="review-quote">«Заказали мясо для шашлыка и мёд к чаю одним сообщением в WhatsApp — привезли за час».</p>
+          <div class="review-who"><div class="review-avatar">СВ</div><div class="review-name"><b>Светлана В.</b>постоянный гость</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="site" id="contacts">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Азбука мяса</h4>
+        <p>Частная мясная лавка<br>своя ферма, честная разделка</p>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <a href="tel:+79000000000">+7 900 000-00-00</a>
+        <a href="https://wa.me/79000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://t.me/azbuka_myasa" target="_blank" rel="noopener">Telegram</a>
+      </div>
+      <div class="footer-col">
+        <h4>Лавка</h4>
+        <p>ул. Октябрьская, 14<br>ежедневно, 9:00–20:00</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 «Азбука мяса»</span>
+      <span>Демонстрационная версия сайта · дизайн и разработка</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Заполняем ссылки "Заказать" текстом позиции меню
+  document.querySelectorAll('.menu-row-order[data-item]').forEach(function(a){
+    var text = 'Здравствуйте! Хочу заказать: ' + a.getAttribute('data-item');
+    a.href = 'https://wa.me/79000000000?text=' + encodeURIComponent(text);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  // Фильтр витрины по способу готовки
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var groups = document.querySelectorAll('.menu-group');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.getAttribute('data-filter');
+      groups.forEach(function(group){
+        var rows = group.querySelectorAll('.menu-row');
+        var visibleInGroup = 0;
+        rows.forEach(function(row){
+          var match = filter === 'все' || row.getAttribute('data-cat') === filter;
+          row.hidden = !match;
+          if (match) visibleInGroup++;
+        });
+        group.hidden = visibleInGroup === 0;
+      });
+    });
+  });
+
+  // Мобильное меню
+  var toggle = document.querySelector('.nav-toggle');
+  var navLinks = document.querySelector('.nav-links');
+  if (toggle){
+    toggle.addEventListener('click', function(){
+      var open = navLinks.style.display === 'flex';
+      navLinks.style.display = open ? 'none' : 'flex';
+    });
+  }
+</script>
